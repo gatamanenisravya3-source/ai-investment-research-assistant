@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: investment-research-api
+  labels:
+    app: investment-research-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: investment-research-api
+  template:
+    metadata:
+      labels:
+        app: investment-research-api
+    spec:
+      containers:
+        - name: api
+          # Replace with the ECR repository URI after pushing infra/docker/Dockerfile.api
+          image: <ECR_REPOSITORY_URI>/investment-research-api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: investment-research-secrets
+          env:
+            - name: POSTGRES_HOST
+              value: investment-research-postgres.default.svc.cluster.local
+            - name: MLFLOW_TRACKING_URI
+              value: http://investment-research-mlflow:5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: investment-research-ui
+  labels:
+    app: investment-research-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: investment-research-ui
+  template:
+    metadata:
+      labels:
+        app: investment-research-ui
+    spec:
+      containers:
+        - name: ui
+          # Replace with the ECR repository URI after pushing infra/docker/Dockerfile.ui
+          image: <ECR_REPOSITORY_URI>/investment-research-ui:latest
+          ports:
+            - containerPort: 8501
+          env:
+            - name: API_BASE_URL
+              value: http://investment-research-api:8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

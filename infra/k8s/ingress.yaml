@@ -1,0 +1,27 @@
+# Requires the AWS Load Balancer Controller installed in the cluster to provision an ALB.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: investment-research-ingress
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: investment-research-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: investment-research-ui
+                port:
+                  number: 8501

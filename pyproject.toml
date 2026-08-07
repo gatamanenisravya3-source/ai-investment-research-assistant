@@ -1,0 +1,63 @@
+[project]
+name = "ai-investment-research-assistant"
+version = "0.1.0"
+description = "Multi-agent AI Investment Research Assistant with hybrid RAG over SEC filings and earnings transcripts"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-community>=0.3.0",
+    "langchain-postgres>=0.0.12",
+    "llama-index>=0.11.0",
+    "llama-index-readers-file>=0.2.0",
+    "openai>=1.40.0",
+    "pinecone>=5.0.0",
+    "langchain-pinecone>=0.2.0",
+    "psycopg[binary]>=3.2.0; platform_machine != 'ARM64'",
+    "psycopg>=3.2.0; platform_machine == 'ARM64'",
+    "pgvector>=0.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "streamlit>=1.38.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "httpx>=0.27.0",
+    "requests>=2.32.0",
+    "tenacity>=9.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+# Only needed to run the eval scripts (src/eval/*) — kept out of the core deps so the
+# API/UI Docker images stay lean and fast to build.
+eval = [
+    "mlflow>=2.16.0",
+    "ragas>=0.2.0",
+    "trulens-eval>=1.2.0",
+    "datasets>=2.21.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+    "httpx>=0.27.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

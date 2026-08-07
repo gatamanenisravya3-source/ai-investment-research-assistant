@@ -1,0 +1,57 @@
+SOLARA DYNAMICS INC.
+FORM 10-K (SYNTHETIC SAMPLE) — FISCAL YEAR ENDED DECEMBER 31, 2025
+Ticker: SLRA (fictional)
+
+ITEM 1. BUSINESS
+
+Solara Dynamics Inc. ("Solara," "the Company") designs and manufactures high-efficiency
+photovoltaic modules and grid-scale battery storage systems for commercial and utility
+customers. The Company operates two reportable segments: Modules and Storage Systems.
+Solara was founded in 2014 and is headquartered in Austin, Texas (fictional).
+
+ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF
+OPERATIONS
+
+Total revenue for fiscal year 2025 was $1.42 billion, an increase of 18% compared to
+$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit
+volumes in the Storage Systems segment, which grew 31% year-over-year, partially offset
+by continued average selling price declines in the Modules segment.
+
+Gross margin for fiscal year 2025 was 27.4%, compared to 24.1% in fiscal year 2024. The
+240 basis point improvement was primarily attributable to lower polysilicon input costs
+and manufacturing yield improvements at the Company's Reno, Nevada facility, partially
+offset by tariffs on imported battery cells.
+
+Operating expenses increased to $312 million from $268 million in the prior year,
+reflecting higher research and development spend related to the Company's next-generation
+solid-state battery program.
+
+Net income for fiscal year 2025 was $118 million, or $1.42 per diluted share, compared to
+net income of $74 million, or $0.91 per diluted share, in fiscal year 2024.
+
+ITEM 1A. RISK FACTORS
+
+The Company's business is subject to a number of risks, including but not limited to:
+dependence on a small number of raw material suppliers for battery-grade lithium and
+polysilicon; exposure to import tariffs and trade policy changes affecting solar cells
+and battery components sourced from Southeast Asia; intense price competition from
+larger module manufacturers; and the risk that government incentives for renewable
+energy installations, including investment tax credits, could be reduced or eliminated.
+
+The Company is also exposed to warranty claim risk on its 25-year module performance
+guarantees, and to execution risk on the ramp of its new solid-state battery production
+line, which is not expected to reach commercial volumes before late fiscal year 2027.
+
+ITEM 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK
+
+Approximately 22% of Solara's fiscal year 2025 revenue was denominated in currencies
+other than the U.S. dollar, primarily the Euro and Japanese Yen, exposing the Company to
+foreign currency translation risk. The Company does not currently use derivative
+instruments to hedge this exposure.
+
+LIQUIDITY AND CAPITAL RESOURCES
+
+As of December 31, 2025, the Company had cash and cash equivalents of $340 million and
+total debt of $210 million, resulting in a net cash position of $130 million. Capital
+expenditures for fiscal year 2025 were $205 million, primarily related to expansion of
+battery cell manufacturing capacity.

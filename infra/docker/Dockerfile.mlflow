@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+
+WORKDIR /mlflow
+RUN pip install --no-cache-dir mlflow
+
+EXPOSE 5000
+# --allowed-hosts: the default only allows localhost/private-IP Host headers, which
+# rejects requests from other docker-compose services addressing this one by service
+# name ("mlflow") instead of an IP.
+CMD ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", \
+     "--backend-store-uri", "sqlite:////mlflow/mlflow.db", \
+     "--default-artifact-root", "/mlflow/artifacts", \
+     "--allowed-hosts", "mlflow,mlflow:5000,localhost,localhost:5000"]

@@ -1,0 +1,47 @@
+NORTHBRIDGE ROBOTICS CORP.
+FORM 10-K (SYNTHETIC SAMPLE) — FISCAL YEAR ENDED DECEMBER 31, 2025
+Ticker: NBRC (fictional)
+
+ITEM 1. BUSINESS
+
+Northbridge Robotics Corp. ("Northbridge," "the Company") designs autonomous mobile
+robots and robotic arms for warehouse fulfillment, manufacturing, and last-mile sortation
+customers. The Company was founded in 2016 and is headquartered in Pittsburgh,
+Pennsylvania (fictional). Northbridge sells hardware, a recurring software/fleet-
+management subscription ("Northbridge OS"), and installation services.
+
+ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF
+OPERATIONS
+
+Total revenue for fiscal year 2025 was $680 million, up 22% from $557 million in fiscal
+year 2024. Hardware revenue grew 14%, while Northbridge OS subscription revenue grew 58%
+and now represents 26% of total revenue, up from 20% in the prior year.
+
+Gross margin for fiscal year 2025 was 41.2%, compared to 37.6% in fiscal year 2024,
+reflecting the growing mix of higher-margin subscription revenue and improved hardware
+manufacturing efficiency at the Company's second-generation robot design.
+
+The Company reported a net loss of $22 million for fiscal year 2025, an improvement from
+a net loss of $61 million in fiscal year 2024, driven by operating leverage on a larger
+subscription base and reduced stock-based compensation expense.
+
+ITEM 1A. RISK FACTORS
+
+Northbridge's business depends heavily on continued customer capital spending in
+warehouse automation, which is cyclical and sensitive to broader logistics and retail
+sector capital expenditure trends. A small number of customers account for a significant
+portion of revenue: the Company's top five customers represented approximately 34% of
+fiscal year 2025 revenue. The Company also faces increasing competition from larger
+industrial automation vendors entering the autonomous mobile robot market, and from
+in-house robotics programs at very large logistics operators.
+
+The Company's Northbridge OS software is deployed on customer premises and in a
+Company-managed cloud environment; a security breach or extended outage of this cloud
+environment could disrupt customer fulfillment operations and harm the Company's
+reputation.
+
+LIQUIDITY AND CAPITAL RESOURCES
+
+As of December 31, 2025, the Company had cash and cash equivalents of $210 million and no
+outstanding debt. Capital expenditures for fiscal year 2025 were $48 million, primarily
+for expansion of the Company's robot refurbishment and testing facility.

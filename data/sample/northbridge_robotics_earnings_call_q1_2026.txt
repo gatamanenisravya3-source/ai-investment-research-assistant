@@ -1,0 +1,38 @@
+NORTHBRIDGE ROBOTICS CORP. (NBRC) — Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)
+Held: February 2026 (fictional)
+
+OPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings
+call.
+
+CEO, ELENA VASQUEZ: Revenue this quarter was $195 million, up 26% year over year.
+Northbridge OS subscription revenue grew 61% year over year and now represents 29% of
+total revenue. We signed 14 new fleet customers this quarter, our second-highest quarter
+of new customer additions on record.
+
+CFO, MARCUS WELLS: Gross margin was 42.8% this quarter, up from 38.9% in the year-ago
+quarter, ahead of our internal expectations, driven by subscription mix and better
+absorption of fixed costs in the refurbishment facility Elena has talked about
+previously. Net loss for the quarter was $3 million, compared to a net loss of $19
+million in the year-ago quarter. We remain confident in reaching sustained net income
+profitability by the fourth quarter of this fiscal year.
+
+ANALYST Q&A
+
+ANALYST (Sam Ito, fictional research desk): You mentioned customer concentration in the
+10-K — has that changed?
+
+MARCUS WELLS: Our top five customers were approximately 31% of revenue this quarter,
+down slightly from 34% for full-year fiscal 2025, as new customer additions continue to
+diversify the base. We don't see customer concentration as an increasing risk right now.
+
+ANALYST (Rachel Kim, fictional research desk): Any change to competitive dynamics from
+larger industrial automation vendors?
+
+CEO, ELENA VASQUEZ: We are seeing more RFPs that include a large industrial automation
+vendor as a competing bidder, particularly in Europe. Our win rate in competitive RFPs
+this quarter was consistent with the prior four quarters, so we have not seen erosion
+yet, but we are watching it closely.
+
+CFO, MARCUS WELLS: For the full fiscal year, we are reiterating revenue guidance of $845
+million to $875 million and now expect full-year gross margin of approximately 42% to
+43%, up from our prior guidance of 41% to 42%.

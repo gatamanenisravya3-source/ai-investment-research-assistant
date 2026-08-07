@@ -1,0 +1,44 @@
+SOLARA DYNAMICS INC. (SLRA) — Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)
+Held: April 2026 (fictional)
+
+OPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year
+2026 earnings conference call.
+
+CEO, MAYA THORNE: Thank you. This quarter, revenue came in at $410 million, up 15% year
+over year, in line with the guidance range we gave last quarter of $395 to $420 million.
+Storage Systems revenue grew 34% year over year and now represents just under 40% of
+total company revenue, up from 33% a year ago. We are pleased with this mix shift because
+Storage Systems carries a structurally higher gross margin than Modules.
+
+CFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially,
+driven by the segment mix shift Maya mentioned and continued cost-downs on our battery
+cell bill of materials. We are reiterating full-year gross margin guidance of
+approximately 28% to 29%. Operating expenses were $84 million, roughly flat sequentially.
+Diluted earnings per share for the quarter was $0.39, compared to $0.31 in the year-ago
+quarter.
+
+On the balance sheet, we ended the quarter with $365 million in cash and equivalents and
+$205 million in total debt. We generated $58 million in free cash flow during the
+quarter, our fourth consecutive quarter of positive free cash flow.
+
+ANALYST Q&A
+
+ANALYST (Jordan Blake, fictional research desk): Can you talk about tariff exposure on
+imported battery cells heading into the back half of the year?
+
+DEV PATEL: Tariffs remain a headwind, but a smaller one than last year — we estimated
+roughly 90 basis points of gross margin drag from tariffs this quarter, down from about
+150 basis points a year ago, as more of our cell supply has shifted to our Reno facility.
+We expect that drag to continue shrinking through fiscal year 2026 as the Reno ramp
+continues.
+
+ANALYST (Priya Nair, fictional research desk): How should we think about the solid-state
+battery program timeline?
+
+MAYA THORNE: We are still targeting initial commercial shipments in late fiscal year
+2027. We have not changed that timeline. We did increase R&D spend on the program by
+about $10 million this quarter versus last quarter to accelerate qualification testing.
+
+CFO, DEV PATEL: For the full year, we are raising revenue guidance to a range of $1.65
+billion to $1.70 billion, from our prior range of $1.60 billion to $1.68 billion,
+primarily reflecting continued Storage Systems demand strength.
