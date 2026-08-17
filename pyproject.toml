@@ -7,8 +7,10 @@ dependencies = [
     "langgraph>=0.2.0",
     "langchain>=0.3.0",
     "langchain-openai>=0.2.0",
+    "langchain-ollama>=0.2.0",
     "langchain-community>=0.3.0",
     "langchain-postgres>=0.0.12",
+    "rank-bm25>=0.2.2",
     "llama-index>=0.11.0",
     "llama-index-readers-file>=0.2.0",
     "openai>=1.40.0",
@@ -42,6 +44,7 @@ dev = [
     "pytest-asyncio>=0.24.0",
     "ruff>=0.6.0",
     "httpx>=0.27.0",
+    "mypy>=1.11.0",
 ]
 
 [tool.ruff]
@@ -54,6 +57,20 @@ select = ["E", "F", "I", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+markers = [
+    "integration: needs a real Postgres reachable at POSTGRES_HOST (auto-skipped otherwise)",
+]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+# Not run in strict mode: this codebase prioritizes runtime behavior (TypedDict state,
+# Pydantic models) over exhaustive annotations. mypy here is a real-error catcher, not a
+# full type-coverage gate.
+disable_error_code = ["import-untyped"]
 
 [build-system]
 requires = ["setuptools>=68.0"]

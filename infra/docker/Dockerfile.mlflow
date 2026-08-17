@@ -4,6 +4,10 @@ WORKDIR /mlflow
 RUN pip install --no-cache-dir mlflow
 
 EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)" || exit 1
+
 # --allowed-hosts: the default only allows localhost/private-IP Host headers, which
 # rejects requests from other docker-compose services addressing this one by service
 # name ("mlflow") instead of an IP.

@@ -1,14 +1,33 @@
-"""Splits source documents into retrieval-sized chunks, tagging each with a stable id."""
+"""Splits source documents into retrieval-sized chunks, tagging each with a deterministic,
+content-addressed chunk_id (same document_id + same chunk text -> same id, so re-ingesting
+unchanged content upserts instead of duplicating) plus a best-effort section label.
+"""
 
 from __future__ import annotations
+
+import hashlib
 
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from src.config import get_settings
+from src.ingestion.metadata import detect_section
+
+
+def _chunk_id(document_id: str, text: str) -> str:
+    digest = hashlib.sha256(f"{document_id}::{text}".encode()).hexdigest()
+    return digest[:16]
+
 
 def chunk_documents(
-    documents: list[Document], chunk_size: int = 800, chunk_overlap: int = 120
+    documents: list[Document],
+    chunk_size: int | None = None,
+    chunk_overlap: int | None = None,
 ) -> list[Document]:
+    settings = get_settings()
+    chunk_size = settings.chunk_size if chunk_size is None else chunk_size
+    chunk_overlap = settings.chunk_overlap if chunk_overlap is None else chunk_overlap
+
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
@@ -16,11 +35,11 @@ def chunk_documents(
     )
     chunks = splitter.split_documents(documents)
 
-    per_source_counts: dict[str, int] = {}
     for chunk in chunks:
-        source = chunk.metadata.get("source", "unknown")
-        index = per_source_counts.get(source, 0)
-        chunk.metadata["chunk_id"] = f"{source}::{index}"
-        per_source_counts[source] = index + 1
+        document_id = chunk.metadata.get("document_id", chunk.metadata.get("source", "unknown"))
+        chunk.metadata["chunk_id"] = _chunk_id(document_id, chunk.page_content)
+        section = detect_section(chunk.page_content)
+        if section:
+            chunk.metadata["section"] = section
 
     return chunks

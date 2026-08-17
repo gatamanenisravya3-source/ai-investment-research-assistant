@@ -35,10 +35,33 @@ jobs:
       - name: Lint
         run: ruff check .
 
-      - name: Run tests
+      - name: Type check
+        run: mypy src
+
+      - name: Unit tests
         env:
           POSTGRES_HOST: localhost
-        run: pytest -v
+        run: pytest -v -m "not integration"
+
+      - name: Integration tests (real Postgres, no external accounts needed)
+        env:
+          POSTGRES_HOST: localhost
+        run: pytest -v -m integration
+
+      - name: Ingest sample documents
+        env:
+          POSTGRES_HOST: localhost
+        run: python -m src.ingestion.ingest
+
+      - name: Retrieval comparison (real, zero-cost — no judge model needed)
+        env:
+          POSTGRES_HOST: localhost
+        run: python -m src.eval.retrieval_comparison
+
+      - name: Eval smoke test (mock mode — verifies no fake scores are ever printed)
+        env:
+          POSTGRES_HOST: localhost
+        run: python -m src.eval.ragas_eval
 
   docker-build:
     runs-on: ubuntu-latest

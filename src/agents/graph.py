@@ -1,7 +1,10 @@
 """Wires planner -> research -> analysis -> critique into a LangGraph StateGraph, with a
-single conditional retry back to research if critique finds the draft ungrounded."""
+conditional retry back to research if critique finds the draft ungrounded, capped by
+settings.max_retries."""
 
 from __future__ import annotations
+
+import uuid
 
 from langgraph.graph import END, StateGraph
 
@@ -10,12 +13,12 @@ from src.agents.critique import critique
 from src.agents.planner import plan
 from src.agents.research import research
 from src.agents.state import ResearchState
-
-MAX_RETRIES = 1
+from src.config import get_settings
 
 
 def _route_after_critique(state: ResearchState) -> str:
-    if state.get("grounded", True) or state.get("retry_count", 0) > MAX_RETRIES:
+    settings = get_settings()
+    if state.get("grounded", True) or state.get("retry_count", 0) > settings.max_retries:
         return END
     return "research"
 
@@ -48,6 +51,11 @@ def get_graph():
     return _compiled_graph
 
 
-def run_research(question: str) -> ResearchState:
-    initial_state: ResearchState = {"question": question, "retry_count": 0}
+def run_research(question: str, request_id: str | None = None) -> ResearchState:
+    initial_state: ResearchState = {
+        "request_id": request_id or uuid.uuid4().hex[:12],
+        "question": question,
+        "retry_count": 0,
+        "timings_ms": {},
+    }
     return get_graph().invoke(initial_state)

@@ -7,6 +7,9 @@ from langchain_core.documents import Document
 
 from src.config import get_settings
 from src.llm.client import get_llm_client
+from src.observability.logging import get_logger
+
+logger = get_logger(__name__)
 
 
 def pinecone_enabled() -> bool:
@@ -42,12 +45,27 @@ def get_pinecone_store():
 
 
 def add_documents(chunks: list[Document]) -> list[str]:
+    """Upserts by each chunk's own deterministic `chunk_id` metadata when present, matching
+    pgvector_store.py's idempotency behavior."""
     if not pinecone_enabled() or not chunks:
         return []
+    ids = [chunk.metadata.get("chunk_id") for chunk in chunks]
+    if all(ids):
+        return get_pinecone_store().add_documents(chunks, ids=ids)
     return get_pinecone_store().add_documents(chunks)
 
 
-def similarity_search(query: str, k: int = 5) -> list[Document]:
+def similarity_search(query: str, k: int = 5, filter: dict | None = None) -> list[Document]:
     if not pinecone_enabled():
         return []
-    return get_pinecone_store().similarity_search(query, k=k)
+    try:
+        store = get_pinecone_store()
+        if filter:
+            return store.similarity_search(query, k=k, filter=filter)
+        return store.similarity_search(query, k=k)
+    except Exception as exc:
+        # Configured but currently failing (bad key, network, index issue, etc.) — degrade
+        # to PGVector-only rather than crash the request; hybrid_retriever.py treats an
+        # empty Pinecone result the same as "not configured". Logged, not silent.
+        logger.warning("pinecone_search_failed", extra={"fields": {"error": str(exc)}})
+        return []

@@ -85,42 +85,93 @@ def mock_synthesize(prompt: str) -> str:
     )
 
 
+class LLMProviderError(RuntimeError):
+    """Raised when a configured real LLM provider (OpenAI or a local Ollama model) fails to
+    respond. Never raised in mock mode — mock mode has no external calls to fail."""
+
+
+def _resolve_mode(settings: Settings) -> str:
+    """"auto" (default) picks openai > local(ollama) > mock based on what's configured.
+    An explicit mock/local/openai value always wins, even if that provider isn't actually
+    configured — LLMClient will then fail loudly rather than silently using something else."""
+    if settings.llm_mode in ("mock", "local", "openai"):
+        return settings.llm_mode
+    if settings.has_openai_key:
+        return "openai"
+    if settings.has_ollama:
+        return "local"
+    return "mock"
+
+
 class LLMClient:
-    """Single access point for chat + embeddings, real or mock depending on config."""
+    """Single access point for chat + embeddings — mock, local (Ollama), or OpenAI depending
+    on config. Ollama is fully optional: `has_ollama` is a pure config check (is OLLAMA_MODEL
+    set?) with zero network calls, so leaving it unset has no effect on the default mock path.
+    """
 
     def __init__(self, settings: Settings | None = None):
+        from langchain_core.language_models import BaseChatModel
+
         self._settings = settings or get_settings()
-        self.mode = "openai" if self._settings.has_openai_key else "mock"
+        self.mode = _resolve_mode(self._settings)
+        self._chat_model: BaseChatModel | None = None
+        self._embeddings: Embeddings
 
         if self.mode == "openai":
             from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+            from pydantic import SecretStr
 
+            api_key = SecretStr(self._settings.openai_api_key)
             self._chat_model = ChatOpenAI(
                 model=self._settings.openai_chat_model,
-                api_key=self._settings.openai_api_key,
+                api_key=api_key,
                 temperature=0,
             )
-            self._embeddings: Embeddings = OpenAIEmbeddings(
+            self._embeddings = OpenAIEmbeddings(
                 model=self._settings.openai_embedding_model,
-                api_key=self._settings.openai_api_key,
+                api_key=api_key,
+            )
+        elif self.mode == "local":
+            from langchain_ollama import ChatOllama, OllamaEmbeddings
+
+            self._chat_model = ChatOllama(
+                model=self._settings.ollama_model,
+                base_url=self._settings.ollama_base_url,
+                temperature=0,
+            )
+            self._embeddings = OllamaEmbeddings(
+                model=self._settings.ollama_model,
+                base_url=self._settings.ollama_base_url,
             )
         else:
-            self._chat_model = None
             self._embeddings = MockEmbeddings()
 
     @property
     def embeddings(self) -> Embeddings:
         return self._embeddings
 
+    @property
+    def chat_model(self):
+        """The underlying LangChain chat model (None in mock mode). Exposed for callers
+        that need a real LangChain-compatible model object directly — e.g. wiring Ragas'
+        LLM judge to whichever provider is actually configured (openai or local)."""
+        return self._chat_model
+
     def chat(self, system: str, user: str) -> str:
         """Free-form chat completion. Used for the analysis/synthesis step."""
-        if self.mode == "openai":
+        if self.mode in ("openai", "local"):
             from langchain_core.messages import HumanMessage, SystemMessage
 
-            response = self._chat_model.invoke(
-                [SystemMessage(content=system), HumanMessage(content=user)]
-            )
-            return response.content
+            assert self._chat_model is not None  # guaranteed by __init__ for this mode
+            try:
+                response = self._chat_model.invoke(
+                    [SystemMessage(content=system), HumanMessage(content=user)]
+                )
+            except Exception as exc:
+                raise LLMProviderError(f"{self.mode} chat call failed: {exc}") from exc
+            # response.content is typed to allow multimodal content blocks; our prompts are
+            # always text-only, so this is always actually a plain string at runtime.
+            return str(response.content)
         return mock_synthesize(user)
 
 

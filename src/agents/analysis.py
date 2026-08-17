@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 from src.agents.state import ResearchState
+from src.agents.timing import timed_stage
 from src.llm.client import get_llm_client
+from src.observability.logging import get_logger, log_event
+
+logger = get_logger(__name__)
 
 SYSTEM_PROMPT = (
     "You are an investment research assistant. Answer the user's question using ONLY the "
@@ -12,6 +16,7 @@ SYSTEM_PROMPT = (
 )
 
 
+@timed_stage("analysis")
 def analyze(state: ResearchState) -> ResearchState:
     llm_client = get_llm_client()
     context = "\n\n".join(
@@ -19,4 +24,11 @@ def analyze(state: ResearchState) -> ResearchState:
     )
     user = f"Question: {state['question']}\n\nContext:\n{context}"
     state["draft_answer"] = llm_client.chat(SYSTEM_PROMPT, user)
+    log_event(
+        logger,
+        "generation_completed",
+        request_id=state.get("request_id"),
+        answer_length=len(state["draft_answer"]),
+        llm_mode=llm_client.mode,
+    )
     return state
