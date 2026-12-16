@@ -1,6 +1,17 @@
 from src.llm.client import LLMClient, mock_synthesize
 
 
+def test_local_uses_separate_embedding_model():
+    from src.config import Settings
+
+    client = LLMClient(Settings(llm_mode="local", ollama_model="qwen2.5:3b",
+                                ollama_embedding_model="nomic-embed-text"))
+    assert client.chat_model.model == "qwen2.5:3b"
+    assert client.chat_model.num_thread == 4
+    assert client.embeddings.model == "nomic-embed-text"
+
+
+
 def test_defaults_to_mock_mode_without_api_key():
     client = LLMClient()
     assert client.mode == "mock"

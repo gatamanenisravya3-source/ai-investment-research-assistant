@@ -17,3 +17,6 @@ build/
 .vscode/
 .claude/
 docker-volumes/
+
+validation/*.log
+data/.ingestion_manifest*.json

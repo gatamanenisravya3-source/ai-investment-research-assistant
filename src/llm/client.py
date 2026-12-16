@@ -138,10 +138,15 @@ class LLMClient:
                 model=self._settings.ollama_model,
                 base_url=self._settings.ollama_base_url,
                 temperature=0,
+                num_ctx=self._settings.ollama_num_ctx,
+                num_predict=self._settings.ollama_num_predict,
+                num_thread=self._settings.ollama_num_thread,
+                client_kwargs={"timeout": self._settings.ollama_timeout},
             )
             self._embeddings = OllamaEmbeddings(
-                model=self._settings.ollama_model,
+                model=self._settings.ollama_embedding_model,
                 base_url=self._settings.ollama_base_url,
+                client_kwargs={"timeout": self._settings.ollama_timeout},
             )
         else:
             self._embeddings = MockEmbeddings()

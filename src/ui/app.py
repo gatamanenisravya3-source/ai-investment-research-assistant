@@ -32,7 +32,7 @@ st.set_page_config(
     page_title="AI Investment Research Assistant",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 st.markdown(
@@ -768,7 +768,7 @@ if question:
             try:
                 start = time.perf_counter()
                 resp = requests.post(
-                    f"{API_BASE_URL}/research", json={"question": question}, timeout=120
+                    f"{API_BASE_URL}/research", json={"question": question}, timeout=900
                 )
                 elapsed = time.perf_counter() - start
                 resp.raise_for_status()

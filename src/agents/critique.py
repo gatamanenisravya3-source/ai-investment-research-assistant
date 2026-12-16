@@ -4,8 +4,8 @@ address the question. Returns a structured CritiqueResult (not a bare bool) so t
 can show *why* an answer passed or failed, not just a pass/fail flag.
 
 Mock mode: every check is deterministic and rule-based. Real (openai/local) mode: keeps
-the existing semantic groundedness call, with a safe structural fallback if that call
-itself fails (a broken LLM call shouldn't crash the whole request).
+the semantic groundedness call. If that call fails, the answer stays unverified
+without crashing the whole request.
 """
 
 from __future__ import annotations
@@ -74,7 +74,7 @@ def _llm_critique(question: str, draft_answer: str, retrieved: list[dict]) -> Cr
     has_sources = bool(retrieved_sources)
     is_empty_or_malformed = len(draft_answer.strip()) < 10
     cited_sources = set(_BOLD_SOURCE_RE.findall(draft_answer))
-    citation_valid = cited_sources.issubset(retrieved_sources)
+    citation_valid = bool(cited_sources) and cited_sources.issubset(retrieved_sources)
     answer_addresses_question = _addresses_question(question, draft_answer)
 
     context = "\n".join(f"[Source: {item['source']}] {item['excerpt']}" for item in retrieved)
@@ -85,10 +85,9 @@ def _llm_critique(question: str, draft_answer: str, retrieved: list[dict]) -> Cr
         semantically_grounded = verdict.startswith("GROUNDED")
         reason = f"LLM groundedness check returned: {verdict[:80]!r}"
     except Exception as exc:
-        # A failed semantic check must not crash the request — fall back to the same
-        # structural checks mock mode uses, and say so plainly.
-        semantically_grounded = has_sources and not is_empty_or_malformed
-        reason = f"LLM groundedness check failed ({exc}); fell back to structural checks."
+        # Structural checks alone cannot establish semantic support.
+        semantically_grounded = False
+        reason = f"LLM groundedness check failed ({exc}); semantic support is unverified."
 
     grounded = (
         semantically_grounded and citation_valid and has_sources and not is_empty_or_malformed

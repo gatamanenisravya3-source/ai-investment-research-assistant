@@ -1,0 +1,100 @@
+{
+  "timestamp_utc": "2026-10-06T17:01:22.614479+00:00",
+  "ready": {
+    "status": "ready",
+    "postgres": true,
+    "pinecone_configured": false,
+    "llm_mode": "local",
+    "mlflow_available": true
+  },
+  "limitation": "Six synthetic questions; source hits and self-critique are not independent answer-quality scores. Review saved answers against references.",
+  "ingest": {
+    "documents": 6,
+    "documents_skipped": 0,
+    "chunks": 20,
+    "chunks_embedded": 20,
+    "duplicates_skipped": 0,
+    "pgvector_ids": 20,
+    "pinecone_ids": 0,
+    "pinecone_enabled": false,
+    "processing_time_seconds": 17.18
+  },
+  "cases": [
+    {
+      "question": "What was Solara Dynamics' gross margin in fiscal year 2025 and what drove the change?",
+      "ground_truth": "Solara's fiscal 2025 gross margin was 27.4%, up from 24.1% in fiscal 2024, driven by lower polysilicon input costs and manufacturing yield improvements, partially offset by tariffs on imported battery cells.",
+      "expected_source": "solara_dynamics_10k_2025.txt",
+      "elapsed_seconds": 234.12,
+      "response": {
+        "answer": "Based on the provided context, Solara Dynamics' gross margin in fiscal year 2025 was 27.4%, compared to 24.1% in fiscal year 2024. The increase in gross margin was primarily driven by lower polysilicon input costs and manufacturing yield improvements at the Company's Reno, Nevada facility, partially offset by tariffs on imported battery cells.",
+        "sub_queries": [
+          "What was Solara Dynamics' gross margin in fiscal year 2025?",
+          "What factors drove the change in Solara Dynamics' gross margin in fiscal year 2025?",
+          "Can you provide a comparison of Solara Dynamics' gross margin in fiscal year 2025 with the previous fiscal year?"
+        ],
+        "citations": [
+          {
+            "source": "solara_dynamics_10k_2025.txt",
+            "excerpt": "SOLARA DYNAMICS INC.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: SLRA (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nSolara Dynamics Inc. (\"Solara,\" \"the Company\") designs and manufactures high-efficiency\r\nphotovoltaic modules and grid-scale battery storage systems for commercial and utility\r\ncustomers. The Company operates two reportable segments: Modules and Storage Systems.\r\nSolara was founded in 2014 and is headquartered in Austin, Texas (fictional).\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $1.42 billion, an increase of 18% compared to\r\n$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit",
+            "document_type": "10-K",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2025,
+            "quarter": null,
+            "section": "Item 1."
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "6b6fc1fb92e8",
+          "sub_queries": [
+            "What was Solara Dynamics' gross margin in fiscal year 2025?",
+            "What factors drove the change in Solara Dynamics' gross margin in fiscal year 2025?",
+            "Can you provide a comparison of Solara Dynamics' gross margin in fiscal year 2025 with the previous fiscal year?"
+          ],
+          "retrieval": {
+            "pgvector_count": 15,
+            "pinecone_count": 0,
+            "bm25_count": 30,
+            "fused_count": 15,
+            "filtered_count": 15,
+            "reranked_count": 15,
+            "final_count": 15,
+            "metadata_filter": {
+              "company": "Solara Dynamics",
+              "fiscal_year": 2025
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "solara_dynamics_10k_2025.txt",
+              "excerpt": "SOLARA DYNAMICS INC.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: SLRA (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nSolara Dynamics Inc. (\"Solara,\" \"the Company\") designs and manufactures high-efficiency\r\nphotovoltaic modules and grid-scale battery storage systems for commercial and utility\r\ncustomers. The Company operates two reportable segments: Modules and Storage Systems.\r\nSolara was founded in 2014 and is headquartered in Austin, Texas (fictional).\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $1.42 billion, an increase of 18% compared to\r\n$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit",
+              "document_type": "10-K",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2025,
+              "quarter": null,
+              "section": "Item 1."
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "LLM groundedness check returned: 'GROUNDED'",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 110605.3,
+            "research": 5341.46,
+            "analysis": 86734.0,
+            "critique": 31389.74
+          },
+          "llm_mode": "local"
+        }
+      },
+      "source_hit": true
+    }
+  ]
+}

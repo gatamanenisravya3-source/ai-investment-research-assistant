@@ -1,0 +1,581 @@
+{
+  "timestamp_utc": "2026-10-06T16:52:06.447118+00:00",
+  "base_url": "http://127.0.0.1:58000",
+  "health": {
+    "status": "alive"
+  },
+  "ready": {
+    "status": "ready",
+    "postgres": true,
+    "pinecone_configured": false,
+    "llm_mode": "mock",
+    "mlflow_available": true
+  },
+  "ingest": {
+    "documents": 6,
+    "documents_skipped": 0,
+    "chunks": 20,
+    "chunks_embedded": 20,
+    "duplicates_skipped": 0,
+    "pgvector_ids": 20,
+    "pinecone_ids": 0,
+    "pinecone_enabled": false,
+    "processing_time_seconds": 0.855
+  },
+  "repeat_ingest": {
+    "documents": 6,
+    "documents_skipped": 0,
+    "chunks": 20,
+    "chunks_embedded": 0,
+    "duplicates_skipped": 20,
+    "pgvector_ids": 0,
+    "pinecone_ids": 0,
+    "pinecone_enabled": false,
+    "processing_time_seconds": 0.002
+  },
+  "research": [
+    {
+      "question": "What was Solara Dynamics' gross margin in fiscal year 2025 and what drove the change?",
+      "expected_source": "solara_dynamics_10k_2025.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **solara_dynamics_10k_2025.txt**: \"SOLARA DYNAMICS INC. FORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025 Ticker: SLRA (fictional) ITEM 1. BUSINESS Solara Dynamics Inc. (\"Solara,\" \"the Company\") designs and manufactures high-efficiency ph\"\n- According to **solara_dynamics_10k_2025.txt**: \"$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit volumes in the Storage Systems segment, which grew 31% year-over-year, partially offset by continued average selling price declines in t\"\n- According to **solara_dynamics_10k_2025.txt**: \"energy installations, including investment tax credits, could be reduced or eliminated. The Company is also exposed to warranty claim risk on its 25-year module performance guarantees, and to execution risk on the ramp o\"\n- According to **solara_dynamics_10k_2025.txt**: \"solid-state battery program. Net income for fiscal year 2025 was $118 million, or $1.42 per diluted share, compared to net income of $74 million, or $0.91 per diluted share, in fiscal year 2024. ITEM 1A. RISK FACTORS The\"\n- According to **solara_dynamics_10k_2025.txt**: \"instruments to hedge this exposure. LIQUIDITY AND CAPITAL RESOURCES As of December 31, 2025, the Company had cash and cash equivalents of $340 million and total debt of $210 million, resulting in a net cash position of $\"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "What was Solara Dynamics' gross margin in fiscal year 2025",
+          "what drove the change"
+        ],
+        "citations": [
+          {
+            "source": "solara_dynamics_10k_2025.txt",
+            "excerpt": "SOLARA DYNAMICS INC.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: SLRA (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nSolara Dynamics Inc. (\"Solara,\" \"the Company\") designs and manufactures high-efficiency\r\nphotovoltaic modules and grid-scale battery storage systems for commercial and utility\r\ncustomers. The Company operates two reportable segments: Modules and Storage Systems.\r\nSolara was founded in 2014 and is headquartered in Austin, Texas (fictional).\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $1.42 billion, an increase of 18% compared to\r\n$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit",
+            "document_type": "10-K",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2025,
+            "quarter": null,
+            "section": "Item 1."
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "2ab9b6982654",
+          "sub_queries": [
+            "What was Solara Dynamics' gross margin in fiscal year 2025",
+            "what drove the change"
+          ],
+          "retrieval": {
+            "pgvector_count": 10,
+            "pinecone_count": 0,
+            "bm25_count": 20,
+            "fused_count": 10,
+            "filtered_count": 10,
+            "reranked_count": 10,
+            "final_count": 10,
+            "metadata_filter": {
+              "company": "Solara Dynamics",
+              "fiscal_year": 2025
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "solara_dynamics_10k_2025.txt",
+              "excerpt": "SOLARA DYNAMICS INC.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: SLRA (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nSolara Dynamics Inc. (\"Solara,\" \"the Company\") designs and manufactures high-efficiency\r\nphotovoltaic modules and grid-scale battery storage systems for commercial and utility\r\ncustomers. The Company operates two reportable segments: Modules and Storage Systems.\r\nSolara was founded in 2014 and is headquartered in Austin, Texas (fictional).\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $1.42 billion, an increase of 18% compared to\r\n$1.20 billion in fiscal year 2024. The increase was primarily driven by higher unit",
+              "document_type": "10-K",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2025,
+              "quarter": null,
+              "section": "Item 1."
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.13,
+            "research": 22.91,
+            "analysis": 0.2,
+            "critique": 0.29
+          },
+          "llm_mode": "mock"
+        }
+      }
+    },
+    {
+      "question": "How much did Northbridge Robotics' Northbridge OS subscription revenue grow in fiscal year 2025?",
+      "expected_source": "northbridge_robotics_10k_2025.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **northbridge_robotics_10k_2025.txt**: \"NORTHBRIDGE ROBOTICS CORP. FORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025 Ticker: NBRC (fictional) ITEM 1. BUSINESS Northbridge Robotics Corp. (\"Northbridge,\" \"the Company\") designs autonomous mobile \"\n- According to **northbridge_robotics_10k_2025.txt**: \"subscription base and reduced stock-based compensation expense. ITEM 1A. RISK FACTORS Northbridge's business depends heavily on continued customer capital spending in warehouse automation, which is cyclical and sensitive\"\n- According to **northbridge_robotics_10k_2025.txt**: \"OPERATIONS Total revenue for fiscal year 2025 was $680 million, up 22% from $557 million in fiscal year 2024. Hardware revenue grew 14%, while Northbridge OS subscription revenue grew 58% and now represents 26% of total \"\n- According to **northbridge_robotics_10k_2025.txt**: \"The Company's Northbridge OS software is deployed on customer premises and in a Company-managed cloud environment; a security breach or extended outage of this cloud environment could disrupt customer fulfillment operati\"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "How much did Northbridge Robotics' Northbridge OS subscription revenue grow in fiscal year 2025"
+        ],
+        "citations": [
+          {
+            "source": "northbridge_robotics_10k_2025.txt",
+            "excerpt": "NORTHBRIDGE ROBOTICS CORP.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: NBRC (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nNorthbridge Robotics Corp. (\"Northbridge,\" \"the Company\") designs autonomous mobile\r\nrobots and robotic arms for warehouse fulfillment, manufacturing, and last-mile sortation\r\ncustomers. The Company was founded in 2016 and is headquartered in Pittsburgh,\r\nPennsylvania (fictional). Northbridge sells hardware, a recurring software/fleet-\r\nmanagement subscription (\"Northbridge OS\"), and installation services.\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $680 million, up 22% from $557 million in fiscal",
+            "document_type": "10-K",
+            "company": "Northbridge Robotics",
+            "fiscal_year": 2025,
+            "quarter": null,
+            "section": "Item 1."
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "aeebe11c27be",
+          "sub_queries": [
+            "How much did Northbridge Robotics' Northbridge OS subscription revenue grow in fiscal year 2025"
+          ],
+          "retrieval": {
+            "pgvector_count": 4,
+            "pinecone_count": 0,
+            "bm25_count": 10,
+            "fused_count": 4,
+            "filtered_count": 4,
+            "reranked_count": 4,
+            "final_count": 4,
+            "metadata_filter": {
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2025
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "northbridge_robotics_10k_2025.txt",
+              "excerpt": "NORTHBRIDGE ROBOTICS CORP.\r\nFORM 10-K (SYNTHETIC SAMPLE) \u2014 FISCAL YEAR ENDED DECEMBER 31, 2025\r\nTicker: NBRC (fictional)\r\n\r\nITEM 1. BUSINESS\r\n\r\nNorthbridge Robotics Corp. (\"Northbridge,\" \"the Company\") designs autonomous mobile\r\nrobots and robotic arms for warehouse fulfillment, manufacturing, and last-mile sortation\r\ncustomers. The Company was founded in 2016 and is headquartered in Pittsburgh,\r\nPennsylvania (fictional). Northbridge sells hardware, a recurring software/fleet-\r\nmanagement subscription (\"Northbridge OS\"), and installation services.\r\n\r\nITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF\r\nOPERATIONS\r\n\r\nTotal revenue for fiscal year 2025 was $680 million, up 22% from $557 million in fiscal",
+              "document_type": "10-K",
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2025,
+              "quarter": null,
+              "section": "Item 1."
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.09,
+            "research": 3.76,
+            "analysis": 0.13,
+            "critique": 0.08
+          },
+          "llm_mode": "mock"
+        }
+      }
+    },
+    {
+      "question": "What full-year revenue guidance did Solara Dynamics give on its Q2 fiscal 2026 earnings call?",
+      "expected_source": "solara_dynamics_earnings_call_q2_2026.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE) Held: April 2026 (fictional) OPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year 2026 earnings confer\"\n- According to **solara_dynamics_q1_2026_shareholder_letter.txt**: \"SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE) Issued: January 2026 (fictional) To our shareholders, We are pleased to report first quarter fiscal year 2026 results that extended the mom\"\n- According to **solara_dynamics_q1_2026_shareholder_letter.txt**: \"positive free cash flow. CAPITAL ALLOCATION During the quarter, our Board of Directors authorized a new $150 million share repurchase program, reflecting our confidence in the business and our improving free cash flow ge\"\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"battery program timeline? MAYA THORNE: We are still targeting initial commercial shipments in late fiscal year 2027. We have not changed that timeline. We did increase R&D spend on the program by about $10 million this q\"\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"CFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially, driven by the segment mix shift Maya mentioned and continued cost-downs on our battery cell bill of materials. We are reiterating \"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "What full-year revenue guidance did Solara Dynamics give on its Q2 fiscal 2026 earnings call"
+        ],
+        "citations": [
+          {
+            "source": "solara_dynamics_earnings_call_q2_2026.txt",
+            "excerpt": "SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: April 2026 (fictional)\r\n\r\nOPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year\r\n2026 earnings conference call.\r\n\r\nCEO, MAYA THORNE: Thank you. This quarter, revenue came in at $410 million, up 15% year\r\nover year, in line with the guidance range we gave last quarter of $395 to $420 million.\r\nStorage Systems revenue grew 34% year over year and now represents just under 40% of\r\ntotal company revenue, up from 33% a year ago. We are pleased with this mix shift because\r\nStorage Systems carries a structurally higher gross margin than Modules.\r\n\r\nCFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially,",
+            "document_type": "Earnings Call Transcript",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2026,
+            "quarter": "Q2",
+            "section": null
+          },
+          {
+            "source": "solara_dynamics_q1_2026_shareholder_letter.txt",
+            "excerpt": "SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: January 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nWe are pleased to report first quarter fiscal year 2026 results that extended the\r\nmomentum we built through fiscal 2025. Total revenue for the quarter was $375 million,\r\nup 12% year over year, with Storage Systems continuing to grow faster than Modules and\r\nnow approaching 40% of total revenue.\r\n\r\nGross margin for the quarter was 27.3%, roughly in line with our full-year fiscal 2025\r\nexit rate, as continued cost reductions on battery cell inputs offset ongoing tariff\r\nheadwinds. We generated $41 million in free cash flow, our third consecutive quarter of\r\npositive free cash flow.\r\n\r\nCAPITAL ALLOCATION",
+            "document_type": "Shareholder Letter",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2026,
+            "quarter": "Q1",
+            "section": null
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "9ba6aae3a337",
+          "sub_queries": [
+            "What full-year revenue guidance did Solara Dynamics give on its Q2 fiscal 2026 earnings call"
+          ],
+          "retrieval": {
+            "pgvector_count": 6,
+            "pinecone_count": 0,
+            "bm25_count": 10,
+            "fused_count": 6,
+            "filtered_count": 6,
+            "reranked_count": 6,
+            "final_count": 5,
+            "metadata_filter": {
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "solara_dynamics_earnings_call_q2_2026.txt",
+              "excerpt": "SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: April 2026 (fictional)\r\n\r\nOPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year\r\n2026 earnings conference call.\r\n\r\nCEO, MAYA THORNE: Thank you. This quarter, revenue came in at $410 million, up 15% year\r\nover year, in line with the guidance range we gave last quarter of $395 to $420 million.\r\nStorage Systems revenue grew 34% year over year and now represents just under 40% of\r\ntotal company revenue, up from 33% a year ago. We are pleased with this mix shift because\r\nStorage Systems carries a structurally higher gross margin than Modules.\r\n\r\nCFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially,",
+              "document_type": "Earnings Call Transcript",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026,
+              "quarter": "Q2",
+              "section": null
+            },
+            {
+              "source": "solara_dynamics_q1_2026_shareholder_letter.txt",
+              "excerpt": "SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: January 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nWe are pleased to report first quarter fiscal year 2026 results that extended the\r\nmomentum we built through fiscal 2025. Total revenue for the quarter was $375 million,\r\nup 12% year over year, with Storage Systems continuing to grow faster than Modules and\r\nnow approaching 40% of total revenue.\r\n\r\nGross margin for the quarter was 27.3%, roughly in line with our full-year fiscal 2025\r\nexit rate, as continued cost reductions on battery cell inputs offset ongoing tariff\r\nheadwinds. We generated $41 million in free cash flow, our third consecutive quarter of\r\npositive free cash flow.\r\n\r\nCAPITAL ALLOCATION",
+              "document_type": "Shareholder Letter",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026,
+              "quarter": "Q1",
+              "section": null
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.09,
+            "research": 3.71,
+            "analysis": 0.16,
+            "critique": 0.11
+          },
+          "llm_mode": "mock"
+        }
+      }
+    },
+    {
+      "question": "What percentage of revenue did Northbridge Robotics' top five customers represent in Q1 fiscal year 2026?",
+      "expected_source": "northbridge_robotics_earnings_call_q1_2026.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE) Held: February 2026 (fictional) OPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings call. CEO, EL\"\n- According to **northbridge_robotics_q2_2026_shareholder_letter.txt**: \"quarter, keeping us on track toward our previously stated goal of sustained net income profitability by the fourth quarter of this fiscal year. CUSTOMER BASE We ended the quarter with our top five customers representing \"\n- According to **northbridge_robotics_q2_2026_shareholder_letter.txt**: \"NORTHBRIDGE ROBOTICS CORP. \u2014 Q2 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE) Issued: May 2026 (fictional) To our shareholders, Second quarter fiscal year 2026 revenue was $210 million, up 24% year over year. No\"\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"absorption of fixed costs in the refurbishment facility Elena has talked about previously. Net loss for the quarter was $3 million, compared to a net loss of $19 million in the year-ago quarter. We remain confident in re\"\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"ANALYST (Rachel Kim, fictional research desk): Any change to competitive dynamics from larger industrial automation vendors? CEO, ELENA VASQUEZ: We are seeing more RFPs that include a large industrial automation vendor a\"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "What percentage of revenue did Northbridge Robotics' top five customers represent in Q1 fiscal year 2026"
+        ],
+        "citations": [
+          {
+            "source": "northbridge_robotics_earnings_call_q1_2026.txt",
+            "excerpt": "NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: February 2026 (fictional)\r\n\r\nOPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings\r\ncall.\r\n\r\nCEO, ELENA VASQUEZ: Revenue this quarter was $195 million, up 26% year over year.\r\nNorthbridge OS subscription revenue grew 61% year over year and now represents 29% of\r\ntotal revenue. We signed 14 new fleet customers this quarter, our second-highest quarter\r\nof new customer additions on record.\r\n\r\nCFO, MARCUS WELLS: Gross margin was 42.8% this quarter, up from 38.9% in the year-ago\r\nquarter, ahead of our internal expectations, driven by subscription mix and better\r\nabsorption of fixed costs in the refurbishment facility Elena has talked about",
+            "document_type": "Earnings Call Transcript",
+            "company": "Northbridge Robotics",
+            "fiscal_year": 2026,
+            "quarter": "Q1",
+            "section": null
+          },
+          {
+            "source": "northbridge_robotics_q2_2026_shareholder_letter.txt",
+            "excerpt": "quarter, keeping us on track toward our previously stated goal of sustained net income\r\nprofitability by the fourth quarter of this fiscal year.\r\n\r\nCUSTOMER BASE\r\n\r\nWe ended the quarter with our top five customers representing approximately 29% of\r\nrevenue, continuing the gradual diversification trend we highlighted last quarter as new\r\nfleet customer additions outpace growth from existing large accounts. We signed 11 new\r\nfleet customers during the quarter.\r\n\r\nOUTLOOK\r\n\r\nWe are raising full-year fiscal year 2026 revenue guidance to $860 million to $890\r\nmillion, from our prior range of $845 million to $875 million, and now expect full-year\r\ngross margin of approximately 43% to 44%.\r\n\r\nThank you for your continued partnership.\r\n\r\nElena Vasquez\r\nChief Executive Officer",
+            "document_type": "Shareholder Letter",
+            "company": "Northbridge Robotics",
+            "fiscal_year": 2026,
+            "quarter": "Q2",
+            "section": null
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "5fdf04cc1b13",
+          "sub_queries": [
+            "What percentage of revenue did Northbridge Robotics' top five customers represent in Q1 fiscal year 2026"
+          ],
+          "retrieval": {
+            "pgvector_count": 5,
+            "pinecone_count": 0,
+            "bm25_count": 10,
+            "fused_count": 5,
+            "filtered_count": 5,
+            "reranked_count": 5,
+            "final_count": 5,
+            "metadata_filter": {
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "northbridge_robotics_earnings_call_q1_2026.txt",
+              "excerpt": "NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: February 2026 (fictional)\r\n\r\nOPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings\r\ncall.\r\n\r\nCEO, ELENA VASQUEZ: Revenue this quarter was $195 million, up 26% year over year.\r\nNorthbridge OS subscription revenue grew 61% year over year and now represents 29% of\r\ntotal revenue. We signed 14 new fleet customers this quarter, our second-highest quarter\r\nof new customer additions on record.\r\n\r\nCFO, MARCUS WELLS: Gross margin was 42.8% this quarter, up from 38.9% in the year-ago\r\nquarter, ahead of our internal expectations, driven by subscription mix and better\r\nabsorption of fixed costs in the refurbishment facility Elena has talked about",
+              "document_type": "Earnings Call Transcript",
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026,
+              "quarter": "Q1",
+              "section": null
+            },
+            {
+              "source": "northbridge_robotics_q2_2026_shareholder_letter.txt",
+              "excerpt": "quarter, keeping us on track toward our previously stated goal of sustained net income\r\nprofitability by the fourth quarter of this fiscal year.\r\n\r\nCUSTOMER BASE\r\n\r\nWe ended the quarter with our top five customers representing approximately 29% of\r\nrevenue, continuing the gradual diversification trend we highlighted last quarter as new\r\nfleet customer additions outpace growth from existing large accounts. We signed 11 new\r\nfleet customers during the quarter.\r\n\r\nOUTLOOK\r\n\r\nWe are raising full-year fiscal year 2026 revenue guidance to $860 million to $890\r\nmillion, from our prior range of $845 million to $875 million, and now expect full-year\r\ngross margin of approximately 43% to 44%.\r\n\r\nThank you for your continued partnership.\r\n\r\nElena Vasquez\r\nChief Executive Officer",
+              "document_type": "Shareholder Letter",
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026,
+              "quarter": "Q2",
+              "section": null
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.09,
+            "research": 3.82,
+            "analysis": 0.2,
+            "critique": 0.1
+          },
+          "llm_mode": "mock"
+        }
+      }
+    },
+    {
+      "question": "What did Solara Dynamics' Q1 fiscal 2026 shareholder letter say about capital allocation?",
+      "expected_source": "solara_dynamics_q1_2026_shareholder_letter.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **solara_dynamics_q1_2026_shareholder_letter.txt**: \"SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE) Issued: January 2026 (fictional) To our shareholders, We are pleased to report first quarter fiscal year 2026 results that extended the mom\"\n- According to **solara_dynamics_q1_2026_shareholder_letter.txt**: \"positive free cash flow. CAPITAL ALLOCATION During the quarter, our Board of Directors authorized a new $150 million share repurchase program, reflecting our confidence in the business and our improving free cash flow ge\"\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE) Held: April 2026 (fictional) OPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year 2026 earnings confer\"\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"battery program timeline? MAYA THORNE: We are still targeting initial commercial shipments in late fiscal year 2027. We have not changed that timeline. We did increase R&D spend on the program by about $10 million this q\"\n- According to **solara_dynamics_earnings_call_q2_2026.txt**: \"ANALYST Q&A ANALYST (Jordan Blake, fictional research desk): Can you talk about tariff exposure on imported battery cells heading into the back half of the year? DEV PATEL: Tariffs remain a headwind, but a smaller one th\"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "What did Solara Dynamics' Q1 fiscal 2026 shareholder letter say about capital allocation"
+        ],
+        "citations": [
+          {
+            "source": "solara_dynamics_q1_2026_shareholder_letter.txt",
+            "excerpt": "SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: January 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nWe are pleased to report first quarter fiscal year 2026 results that extended the\r\nmomentum we built through fiscal 2025. Total revenue for the quarter was $375 million,\r\nup 12% year over year, with Storage Systems continuing to grow faster than Modules and\r\nnow approaching 40% of total revenue.\r\n\r\nGross margin for the quarter was 27.3%, roughly in line with our full-year fiscal 2025\r\nexit rate, as continued cost reductions on battery cell inputs offset ongoing tariff\r\nheadwinds. We generated $41 million in free cash flow, our third consecutive quarter of\r\npositive free cash flow.\r\n\r\nCAPITAL ALLOCATION",
+            "document_type": "Shareholder Letter",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2026,
+            "quarter": "Q1",
+            "section": null
+          },
+          {
+            "source": "solara_dynamics_earnings_call_q2_2026.txt",
+            "excerpt": "SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: April 2026 (fictional)\r\n\r\nOPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year\r\n2026 earnings conference call.\r\n\r\nCEO, MAYA THORNE: Thank you. This quarter, revenue came in at $410 million, up 15% year\r\nover year, in line with the guidance range we gave last quarter of $395 to $420 million.\r\nStorage Systems revenue grew 34% year over year and now represents just under 40% of\r\ntotal company revenue, up from 33% a year ago. We are pleased with this mix shift because\r\nStorage Systems carries a structurally higher gross margin than Modules.\r\n\r\nCFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially,",
+            "document_type": "Earnings Call Transcript",
+            "company": "Solara Dynamics",
+            "fiscal_year": 2026,
+            "quarter": "Q2",
+            "section": null
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "11522b1419e1",
+          "sub_queries": [
+            "What did Solara Dynamics' Q1 fiscal 2026 shareholder letter say about capital allocation"
+          ],
+          "retrieval": {
+            "pgvector_count": 6,
+            "pinecone_count": 0,
+            "bm25_count": 10,
+            "fused_count": 6,
+            "filtered_count": 6,
+            "reranked_count": 6,
+            "final_count": 5,
+            "metadata_filter": {
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "solara_dynamics_q1_2026_shareholder_letter.txt",
+              "excerpt": "SOLARA DYNAMICS INC. \u2014 Q1 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: January 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nWe are pleased to report first quarter fiscal year 2026 results that extended the\r\nmomentum we built through fiscal 2025. Total revenue for the quarter was $375 million,\r\nup 12% year over year, with Storage Systems continuing to grow faster than Modules and\r\nnow approaching 40% of total revenue.\r\n\r\nGross margin for the quarter was 27.3%, roughly in line with our full-year fiscal 2025\r\nexit rate, as continued cost reductions on battery cell inputs offset ongoing tariff\r\nheadwinds. We generated $41 million in free cash flow, our third consecutive quarter of\r\npositive free cash flow.\r\n\r\nCAPITAL ALLOCATION",
+              "document_type": "Shareholder Letter",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026,
+              "quarter": "Q1",
+              "section": null
+            },
+            {
+              "source": "solara_dynamics_earnings_call_q2_2026.txt",
+              "excerpt": "SOLARA DYNAMICS INC. (SLRA) \u2014 Q2 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: April 2026 (fictional)\r\n\r\nOPERATOR: Good afternoon, and welcome to the Solara Dynamics second quarter fiscal year\r\n2026 earnings conference call.\r\n\r\nCEO, MAYA THORNE: Thank you. This quarter, revenue came in at $410 million, up 15% year\r\nover year, in line with the guidance range we gave last quarter of $395 to $420 million.\r\nStorage Systems revenue grew 34% year over year and now represents just under 40% of\r\ntotal company revenue, up from 33% a year ago. We are pleased with this mix shift because\r\nStorage Systems carries a structurally higher gross margin than Modules.\r\n\r\nCFO, DEV PATEL: Gross margin for the quarter was 28.9%, up 160 basis points sequentially,",
+              "document_type": "Earnings Call Transcript",
+              "company": "Solara Dynamics",
+              "fiscal_year": 2026,
+              "quarter": "Q2",
+              "section": null
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.07,
+            "research": 3.83,
+            "analysis": 0.17,
+            "critique": 0.1
+          },
+          "llm_mode": "mock"
+        }
+      }
+    },
+    {
+      "question": "What full-year revenue guidance did Northbridge Robotics give in its Q2 fiscal 2026 shareholder letter?",
+      "expected_source": "northbridge_robotics_q2_2026_shareholder_letter.txt",
+      "source_hit": true,
+      "response": {
+        "answer": "Based on the retrieved sources:\n- According to **northbridge_robotics_q2_2026_shareholder_letter.txt**: \"NORTHBRIDGE ROBOTICS CORP. \u2014 Q2 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE) Issued: May 2026 (fictional) To our shareholders, Second quarter fiscal year 2026 revenue was $210 million, up 24% year over year. No\"\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE) Held: February 2026 (fictional) OPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings call. CEO, EL\"\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"ANALYST (Rachel Kim, fictional research desk): Any change to competitive dynamics from larger industrial automation vendors? CEO, ELENA VASQUEZ: We are seeing more RFPs that include a large industrial automation vendor a\"\n- According to **northbridge_robotics_q2_2026_shareholder_letter.txt**: \"quarter, keeping us on track toward our previously stated goal of sustained net income profitability by the fourth quarter of this fiscal year. CUSTOMER BASE We ended the quarter with our top five customers representing \"\n- According to **northbridge_robotics_earnings_call_q1_2026.txt**: \"absorption of fixed costs in the refurbishment facility Elena has talked about previously. Net loss for the quarter was $3 million, compared to a net loss of $19 million in the year-ago quarter. We remain confident in re\"\n\n(Deterministic mock synthesis \u2014 set OPENAI_API_KEY in .env to get a real GPT-4-generated analysis instead.)",
+        "sub_queries": [
+          "What full-year revenue guidance did Northbridge Robotics give in its Q2 fiscal 2026 shareholder letter"
+        ],
+        "citations": [
+          {
+            "source": "northbridge_robotics_q2_2026_shareholder_letter.txt",
+            "excerpt": "NORTHBRIDGE ROBOTICS CORP. \u2014 Q2 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: May 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nSecond quarter fiscal year 2026 revenue was $210 million, up 24% year over year.\r\nNorthbridge OS subscription revenue grew 55% year over year and now represents 31% of\r\ntotal revenue, up from 29% last quarter, continuing the mix shift we described in our\r\nfirst quarter call.\r\n\r\nGross margin for the quarter was 43.6%, up from 42.8% last quarter, driven by continued\r\nsubscription mix improvement and further fixed-cost absorption at our refurbishment\r\nfacility. Net loss narrowed to $1 million, compared to a $3 million net loss last\r\nquarter, keeping us on track toward our previously stated goal of sustained net income",
+            "document_type": "Shareholder Letter",
+            "company": "Northbridge Robotics",
+            "fiscal_year": 2026,
+            "quarter": "Q2",
+            "section": null
+          },
+          {
+            "source": "northbridge_robotics_earnings_call_q1_2026.txt",
+            "excerpt": "NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: February 2026 (fictional)\r\n\r\nOPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings\r\ncall.\r\n\r\nCEO, ELENA VASQUEZ: Revenue this quarter was $195 million, up 26% year over year.\r\nNorthbridge OS subscription revenue grew 61% year over year and now represents 29% of\r\ntotal revenue. We signed 14 new fleet customers this quarter, our second-highest quarter\r\nof new customer additions on record.\r\n\r\nCFO, MARCUS WELLS: Gross margin was 42.8% this quarter, up from 38.9% in the year-ago\r\nquarter, ahead of our internal expectations, driven by subscription mix and better\r\nabsorption of fixed costs in the refurbishment facility Elena has talked about",
+            "document_type": "Earnings Call Transcript",
+            "company": "Northbridge Robotics",
+            "fiscal_year": 2026,
+            "quarter": "Q1",
+            "section": null
+          }
+        ],
+        "grounded": true,
+        "trace": {
+          "request_id": "b61d88952b95",
+          "sub_queries": [
+            "What full-year revenue guidance did Northbridge Robotics give in its Q2 fiscal 2026 shareholder letter"
+          ],
+          "retrieval": {
+            "pgvector_count": 5,
+            "pinecone_count": 0,
+            "bm25_count": 10,
+            "fused_count": 5,
+            "filtered_count": 5,
+            "reranked_count": 5,
+            "final_count": 5,
+            "metadata_filter": {
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026
+            }
+          },
+          "context_chunks": [
+            {
+              "source": "northbridge_robotics_q2_2026_shareholder_letter.txt",
+              "excerpt": "NORTHBRIDGE ROBOTICS CORP. \u2014 Q2 FISCAL YEAR 2026 SHAREHOLDER LETTER (SYNTHETIC SAMPLE)\r\nIssued: May 2026 (fictional)\r\n\r\nTo our shareholders,\r\n\r\nSecond quarter fiscal year 2026 revenue was $210 million, up 24% year over year.\r\nNorthbridge OS subscription revenue grew 55% year over year and now represents 31% of\r\ntotal revenue, up from 29% last quarter, continuing the mix shift we described in our\r\nfirst quarter call.\r\n\r\nGross margin for the quarter was 43.6%, up from 42.8% last quarter, driven by continued\r\nsubscription mix improvement and further fixed-cost absorption at our refurbishment\r\nfacility. Net loss narrowed to $1 million, compared to a $3 million net loss last\r\nquarter, keeping us on track toward our previously stated goal of sustained net income",
+              "document_type": "Shareholder Letter",
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026,
+              "quarter": "Q2",
+              "section": null
+            },
+            {
+              "source": "northbridge_robotics_earnings_call_q1_2026.txt",
+              "excerpt": "NORTHBRIDGE ROBOTICS CORP. (NBRC) \u2014 Q1 FISCAL YEAR 2026 EARNINGS CALL (SYNTHETIC SAMPLE)\r\nHeld: February 2026 (fictional)\r\n\r\nOPERATOR: Welcome to the Northbridge Robotics first quarter fiscal year 2026 earnings\r\ncall.\r\n\r\nCEO, ELENA VASQUEZ: Revenue this quarter was $195 million, up 26% year over year.\r\nNorthbridge OS subscription revenue grew 61% year over year and now represents 29% of\r\ntotal revenue. We signed 14 new fleet customers this quarter, our second-highest quarter\r\nof new customer additions on record.\r\n\r\nCFO, MARCUS WELLS: Gross margin was 42.8% this quarter, up from 38.9% in the year-ago\r\nquarter, ahead of our internal expectations, driven by subscription mix and better\r\nabsorption of fixed costs in the refurbishment facility Elena has talked about",
+              "document_type": "Earnings Call Transcript",
+              "company": "Northbridge Robotics",
+              "fiscal_year": 2026,
+              "quarter": "Q1",
+              "section": null
+            }
+          ],
+          "critique": {
+            "grounded": true,
+            "citation_valid": true,
+            "has_sources": true,
+            "answer_addresses_question": true,
+            "is_empty_or_malformed": false,
+            "reason": "Every cited source was actually retrieved.",
+            "retry_required": false
+          },
+          "retry_count": 0,
+          "timings_ms": {
+            "planner": 0.06,
+            "research": 3.53,
+            "analysis": 0.18,
+            "critique": 0.11
+          },
+          "llm_mode": "mock"
+        }
+      }
+    }
+  ],
+  "blank_question_status": 400,
+  "no_evidence": {
+    "answer": "No supporting sources were retrieved for this question. (Deterministic mock response \u2014 set OPENAI_API_KEY in .env for a real GPT-4-generated analysis.)",
+    "sub_queries": [
+      "Solara Dynamics revenue in 2099"
+    ],
+    "citations": [],
+    "grounded": false,
+    "trace": {
+      "request_id": "6b066cac671d",
+      "sub_queries": [
+        "Solara Dynamics revenue in 2099"
+      ],
+      "retrieval": {
+        "pgvector_count": 0,
+        "pinecone_count": 0,
+        "bm25_count": 10,
+        "fused_count": 0,
+        "filtered_count": 0,
+        "reranked_count": 0,
+        "final_count": 0,
+        "metadata_filter": {
+          "company": "Solara Dynamics",
+          "fiscal_year": 2099
+        }
+      },
+      "context_chunks": [],
+      "critique": {
+        "grounded": false,
+        "citation_valid": true,
+        "has_sources": false,
+        "answer_addresses_question": true,
+        "is_empty_or_malformed": false,
+        "reason": "No sources were retrieved to ground this answer.",
+        "retry_required": true
+      },
+      "retry_count": 2,
+      "timings_ms": {
+        "planner": 0.06,
+        "research": 2.27,
+        "analysis": 0.05,
+        "critique": 0.06
+      },
+      "llm_mode": "mock"
+    }
+  },
+  "source_hits": 6,
+  "question_count": 6,
+  "limitation": "Synthetic corpus and mock model; not an LLM quality benchmark."
+}

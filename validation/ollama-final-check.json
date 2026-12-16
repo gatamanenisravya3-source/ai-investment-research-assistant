@@ -1,0 +1,80 @@
+{
+  "ready": {
+    "status": "ready",
+    "postgres": true,
+    "pinecone_configured": false,
+    "llm_mode": "local",
+    "mlflow_available": true
+  },
+  "ingest": {
+    "documents": 6,
+    "documents_skipped": 0,
+    "chunks": 20,
+    "chunks_embedded": 20,
+    "duplicates_skipped": 0,
+    "pgvector_ids": 20,
+    "pinecone_ids": 0,
+    "pinecone_enabled": false,
+    "processing_time_seconds": 12.342
+  },
+  "repeat_ingest": {
+    "documents": 6,
+    "documents_skipped": 0,
+    "chunks": 20,
+    "chunks_embedded": 0,
+    "duplicates_skipped": 20,
+    "pgvector_ids": 0,
+    "pinecone_ids": 0,
+    "pinecone_enabled": false,
+    "processing_time_seconds": 0.002
+  },
+  "no_evidence": {
+    "answer": "No supporting sources were retrieved for this question. I cannot answer it from the available documents.",
+    "sub_queries": [
+      "What was Solara Dynamics' projected revenue for 2099?",
+      "What factors were considered in Solara Dynamics' revenue projection for 2099?",
+      "How did Solara Dynamics' revenue projections for 2099 compare to actual outcomes?"
+    ],
+    "citations": [],
+    "grounded": false,
+    "trace": {
+      "request_id": "7aadf971a73d",
+      "sub_queries": [
+        "What was Solara Dynamics' projected revenue for 2099?",
+        "What factors were considered in Solara Dynamics' revenue projection for 2099?",
+        "How did Solara Dynamics' revenue projections for 2099 compare to actual outcomes?"
+      ],
+      "retrieval": {
+        "pgvector_count": 0,
+        "pinecone_count": 0,
+        "bm25_count": 30,
+        "fused_count": 0,
+        "filtered_count": 0,
+        "reranked_count": 0,
+        "final_count": 0,
+        "metadata_filter": {
+          "company": "Solara Dynamics",
+          "fiscal_year": 2099
+        }
+      },
+      "context_chunks": [],
+      "critique": {
+        "grounded": false,
+        "citation_valid": false,
+        "has_sources": false,
+        "answer_addresses_question": false,
+        "is_empty_or_malformed": false,
+        "reason": "LLM groundedness check returned: 'UNGROUNDED'",
+        "retry_required": true
+      },
+      "retry_count": 2,
+      "timings_ms": {
+        "planner": 2687.05,
+        "research": 1679.18,
+        "analysis": 0.06,
+        "critique": 170.6
+      },
+      "llm_mode": "local"
+    }
+  }
+}

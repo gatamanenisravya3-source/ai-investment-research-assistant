@@ -5,6 +5,55 @@ from src.agents.critique import _mock_critique
 from src.agents.graph import run_research
 
 
+def test_failed_semantic_check_does_not_claim_grounded(monkeypatch):
+    from importlib import import_module
+    from types import SimpleNamespace
+
+    module = import_module("src.agents.critique")
+
+    def unavailable(*args):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr(module, "get_llm_client", lambda: SimpleNamespace(chat=unavailable))
+    result = module._llm_critique(
+        "What happened to revenue?", "Revenue grew 10%. **doc.txt**",
+        [{"source": "doc.txt", "excerpt": "Revenue grew 10%."}],
+    )
+    assert result["grounded"] is False
+    assert "unverified" in result["reason"]
+
+
+def test_real_critique_rejects_answer_without_inline_citations(monkeypatch):
+    from importlib import import_module
+    from types import SimpleNamespace
+
+    module = import_module("src.agents.critique")
+    monkeypatch.setattr(module, "get_llm_client",
+                        lambda: SimpleNamespace(chat=lambda *args: "GROUNDED"))
+    result = module._llm_critique(
+        "What happened to revenue?", "Revenue grew 10%.",
+        [{"source": "doc.txt", "excerpt": "Revenue grew 10%."}],
+    )
+    assert result["citation_valid"] is False
+    assert result["grounded"] is False
+
+
+def test_empty_retrieval_abstains_without_generating_sources(monkeypatch):
+    from importlib import import_module
+    from types import SimpleNamespace
+
+    module = import_module("src.agents.analysis")
+
+    def must_not_generate(*args):
+        raise AssertionError("No evidence must not reach the generator")
+
+    monkeypatch.setattr(module, "get_llm_client",
+                        lambda: SimpleNamespace(mode="local", chat=must_not_generate))
+    result = module.analyze({"question": "Revenue in 2099?", "retrieved": []})
+    assert "No supporting sources" in result["draft_answer"]
+    assert ".pdf" not in result["draft_answer"]
+
+
 def test_mock_critique_grounded_when_citation_valid():
     retrieved = [{"source": "doc.txt", "chunk_id": "d::0", "excerpt": "Revenue grew 10%."}]
     result = _mock_critique(

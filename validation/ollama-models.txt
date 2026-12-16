@@ -1,0 +1,5 @@
+NAME                       ID              SIZE      MODIFIED
+nomic-embed-text:latest    0a109f422b47    274 MB    9 minutes ago
+qwen2.5:3b                 357c53fb659c    1.9 GB    10 minutes ago
+ollama version is 0.35.1
+["ollama/ollama@sha256:292ee7945dfc3d5840a181f3ab86fedb1e66703e02c8af98b50f4da56b7e278c"]

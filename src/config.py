@@ -22,6 +22,11 @@ class Settings(BaseSettings):
     # calls are made just by checking `has_ollama`.
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = ""
+    ollama_embedding_model: str = "nomic-embed-text"
+    ollama_num_ctx: int = 4096
+    ollama_num_predict: int = 512
+    ollama_num_thread: int = 4
+    ollama_timeout: float = 300
 
     postgres_host: str = "localhost"
     postgres_port: int = 5432
